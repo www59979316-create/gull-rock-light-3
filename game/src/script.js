@@ -73,6 +73,7 @@ export const TEXT = {
   cabinetLocked: 'Locked. The keyhole is small, round, and entirely smug.',
   cabinetUnlock: 'The brass key turns like it was oiled yesterday. The cabinet swings open on a hinge that sings.',
   cabinetEmpty: 'Dust, string, and a tin of screws. Nothing else the night needs.',
+  cabinetFlask: 'Dust, string, a tin of screws \u2014 and the oil flask, full and waiting. That, the night needs.',
   flaskTake: 'A flask of lamp oil, full to the cork and heavy as a promise.',
   stove: 'The stove ticks with heat. Tomas\u2019s soup minds itself and smells of leeks and patience.',
   candle: 'One candle, doing the work of a great lamp, badly, and without complaint.',
@@ -82,13 +83,26 @@ export const TEXT = {
   crankTake: 'The crank comes away heavy and cold. One well crank, acquired.',
   crankGone: 'The well-head wears a rusty ring where the crank used to sit, like a tan line.',
   winchEmpty: 'A winch drum, a hanging chain, and one square empty socket. It wants its crank.',
+  winchDone: 'The winch rests, chain gone slack, its work well done. The tower door stands open on the dark.',
   winchTurn: 'The winch takes the crank. You lean on it — links groan, the chain draws taut — and the tower door swings wide on the dark.',
   doorChained: 'The tower door is chained fast. The winch beside it does the opening, for those with a crank.',
   sea: 'The sea keeps its own counsel. Somewhere out there the Petrel is steering by a light that isn\u2019t lit. Yet.',
   windowShut: 'Oak shutters, swollen with salt. They keep the weather out and the view in.',
   windowOpen: 'You haul the shutters wide. Salt wind, gull-smell — and there, on the black water: a pale, patient light. The Petrel, right on her hour.',
   lampCold: 'The great lens, cold as a cathedral window. Forty years of light asleep in the glass. It wants one true spark.',
+  lampShutters: 'Not behind shut oak. Tomas said it plain: shutters first, so she can see the light the moment it catches.',
   lampStrike: 'Steel kisses flint. The wick catches — blooms — and Gull Rock LIGHTS.',
   doesntWork: 'That pairing helps nobody, least of all the Petrel.',
   keyOnWhat: 'The key is for the cabinet. Brass has a long memory and a short list.',
+};
+
+// Wrong pairings common enough to earn their own refusal, keyed 'item:hotspot'.
+// Anything not listed here falls back to TEXT.doesntWork (or keyOnWhat).
+export const WRONG_COMBOS = {
+  'striker:well': 'Strike a spark over the well and all you\u2019ll light is the dark down there. It keeps.',
+  'flask:lamp': 'Pour oil on the great lens and you\u2019ll only polish the dark. She wants a spark, not a soaking.',
+  'crank:towerDoor': 'The crank doesn\u2019t argue with doors. It argues with winches \u2014 and there\u2019s one waiting beside it.',
+  'key:towerDoor': 'The brass key turns its nose up. Tower doors answer to chains and winches, not keys.',
+  'flask:stove': 'Oil on the stove would light the cottage, not the lamp. Tomas would have words. Several.',
+  'striker:crank': 'Spark the crank and you\u2019ll have a warm crank and a cold lamp. It wants oil, not fire.',
 };

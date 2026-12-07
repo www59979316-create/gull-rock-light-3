@@ -3,7 +3,7 @@
 // ready, then click a thing to use the one on the other. Space advances talk.
 
 import { createState, ITEMS, has, give, take } from './state.js';
-import { INTRO, LETTER, TEXT, tomasFirstTalk, tomasAgain, gullLine } from './script.js';
+import { INTRO, LETTER, TEXT, WRONG_COMBOS, tomasFirstTalk, tomasAgain, gullLine } from './script.js';
 import { paintScene, drawWren, drawItemIcon, paintEnding, W, H } from './art.js';
 import { sfx } from './audio.js';
 import { applyShot } from './shots.js';
@@ -119,6 +119,8 @@ const HOTSPOTS = {
         if (!f.cabinetOpen) {
           sfx.denied();
           narrate(TEXT.cabinetLocked);
+        } else if (!f.hasFlask) {
+          narrate(TEXT.cabinetFlask);
         } else {
           narrate(TEXT.cabinetEmpty);
         }
@@ -250,7 +252,7 @@ const HOTSPOTS = {
           return true;
         }
         if (item) return false;
-        narrate(TEXT.winchEmpty);
+        narrate(f.doorOpen ? TEXT.winchDone : TEXT.winchEmpty);
         return true;
       },
     },
@@ -290,6 +292,11 @@ const HOTSPOTS = {
         const f = state.flags;
         if (item === 'striker') {
           if (f.lampLit) return false;
+          if (!f.windowOpen) {
+            sfx.denied();
+            narrate(TEXT.lampShutters);
+            return true;
+          }
           f.lampLit = true;
           sfx.spark();
           sfx.ignite();
@@ -375,7 +382,7 @@ canvas.addEventListener('pointerdown', (ev) => {
     if (state.selected === item) {
       if (item === 'letter') {
         state.flags.letterRead = true;
-        say(LETTER);
+        say(LETTER, () => { state.selected = null; });
       } else {
         state.selected = null;
         sfx.blip();
@@ -395,7 +402,7 @@ canvas.addEventListener('pointerdown', (ev) => {
         state.selected = null;
         if (!handled) {
           sfx.denied();
-          narrate(item === 'key' ? TEXT.keyOnWhat : TEXT.doesntWork);
+          narrate(WRONG_COMBOS[`${item}:${hs.id}`] || (item === 'key' ? TEXT.keyOnWhat : TEXT.doesntWork));
         }
       }
     });
